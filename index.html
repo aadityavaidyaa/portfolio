@@ -893,7 +893,7 @@ const site = {
     },
     {
       "label": "Currently",
-      "value": "Student · Directing 'Ektara'"
+      "value": "Student"
     },
     {
       "label": "Availability",
@@ -1130,7 +1130,7 @@ const site = {
     {
       "title": "Ektara",
       "date": "2026",
-      "status": "In Progress",
+      "status": "Completed",
       "link": "",
       "image": "images/web/poster-ektara.jpg?v=3",
       "watchUrl": "",
@@ -1645,7 +1645,7 @@ const filmList = $('#filmList');
       ${released && target ? '<span class="play"></span>' : ''}
     </div>
     <div class="film-info"><h3>${esc(f.title)}</h3><span class="mono">${esc(f.date || '')}</span></div>
-    <div class="film-sub"><span class="status mono${released ? '' : ' wip'}">${esc(released ? 'Released' : 'In production')}</span></div>`;
+    <div class="film-sub"><span class="status mono${f.status === 'In Progress' ? ' wip' : ''}">${esc(f.status === 'In Progress' ? 'In production' : f.status)}</span></div>`;
   filmList.appendChild(el);
   if (released && target) el.addEventListener('click', () => openFilm(f));
 
